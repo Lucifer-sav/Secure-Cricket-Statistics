@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Multi-Factor Verification{% endblock %}
+{% block content %}
+<div class="max-w-xl mx-auto my-10">
+  <div class="card-dark rounded-2xl border border-emerald-800/60 p-8 shadow-2xl">
+    <div class="text-center mb-7">
+      <p class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Second authentication factor</p>
+      <h1 class="text-2xl font-bold text-white mt-2">Verify your identity</h1>
+      <p class="text-sm text-slate-400 mt-2">Enter the six-digit code for {{ user.name }}.</p>
+    </div>
+    <form method="POST" action="{{ url_for('mfa_verify') }}" class="space-y-4">
+      <label for="token" class="block text-xs uppercase font-semibold tracking-wider text-slate-300">6-digit authentication code</label>
+      <input id="token" name="token" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required autofocus placeholder="000000" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-4 py-4 text-center text-2xl tracking-widest font-mono text-white">
+      <button type="submit" class="w-full rounded-lg bg-emerald-600 py-3 font-semibold text-white">Verify and continue</button>
+    </form>
+    <div class="mt-6 rounded-lg border border-slate-700 bg-slate-950 p-4">
+      <div class="text-xs text-slate-400 mb-2">Demo evaluation token</div>
+      <div class="flex items-center justify-between gap-3">
+        <code class="text-2xl font-mono tracking-widest text-emerald-300">{{ current_token }}</code>
+        <button type="button" onclick="document.getElementById('token').value='{{ current_token }}'" class="rounded-md border border-emerald-700 px-3 py-2 text-xs text-emerald-300">Auto-Fill</button>
+      </div>
+    </div>
+    <div class="text-center mt-6"><a href="{{ url_for('logout') }}" class="text-xs text-slate-400">Cancel and sign out</a></div>
+  </div>
+</div>
+{% endblock %}
